@@ -1,5 +1,7 @@
 # Tha Figma Skills
 
+![12 Figma AI Skills](social-preview.png)
+
 Twelve reusable [Figma agent skills](https://www.figma.com/community/skill) for design-system work — audits, generators, and dev-handoff helpers. These are **Figma-canvas skills** (reusable commands uploaded via *Skills → Add skill*), not Claude context files: run them against a real selection and let the agent do the check or the build.
 
 Each folder contains the exact `skill.md` uploaded to Figma Community plus its thumbnail.
