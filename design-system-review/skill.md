@@ -13,13 +13,37 @@ Trigger when asked to review/QA a frame or selection against the design system a
 4. Check spacing and padding values against the spacing/layout scale — flag anything that isn't one of the defined steps.
 5. Check accessibility basics: presence of alt-text markers on images, sufficient contrast on text/background pairs, and tab order if the frame has been annotated for it.
 6. If a design-system-rules-and-debt skill exists in this file, cross-check findings against it first — do not re-flag something that's documented as known, accepted technical debt.
-7. Assign each finding a severity: blocker / high / medium / low.
+7. Check token *category* naming against the Primitives → Semantic → Mode model and the synonym vocabulary below — flag a category or token name that drifts from its established convention (e.g. mixing `surface` and `fill` for the same background role, or an ungrouped `Mode 1`/`Mode 2` that was never renamed to its actual theme name) without a documented reason.
+8. Assign each finding a severity: blocker / high / medium / low.
 
 ## Guardrails — do not bend
 - Audit first. Do not auto-fix anything on the first pass — report findings, then only apply fixes after they're confirmed.
 - Do not flag documented technical debt as a new issue.
 - Do not invent contrast numbers, spacing values, or token names — read them from the file.
+- Don't force a file's existing naming onto the vocabulary below — the reference exists to catch genuinely inconsistent or accidental naming, not to override an intentional, consistently-applied convention that just picks a different synonym.
 
 ## Output
 - Inline verdict table: `Area | Verdict (pass/fail) | Note`.
 - A saved audit note (markdown) so results can be compared across runs over time.
+
+## Reference: Token Naming Vocabulary
+Source: Marta Conde's [Tokens Glossary](https://continuous-daughter-04a.notion.site/) — cross-design-system naming reference. Use this to judge whether a category/token name is a recognized convention (pass) vs. an ad-hoc one-off (flag).
+
+**Structuring model:**
+
+| Layer | Synonyms | Meaning |
+|---|---|---|
+| Primitives | global, core tokens, options, basics, fundamentals, base | Raw values — the building blocks (e.g. `blue-500`, `space-16`) |
+| Semantic | decisions, functional, alias (component/pattern-specific) | Meaning + context (e.g. `bg-elevated`, `text-primary`) |
+| Mode | theme, mapped, style, configuration (brand, collection, identity) | The applied configuration/theme (e.g. Light/Dark) |
+
+**Compound tokens** — a token made of several others: Typography (font size + line height + letter spacing + weight), Shadow (offset-x/y + blur + spread + colour), Border (width + style + radius + colour), Gradient (colour + direction + stops).
+
+**Common per-category synonyms** (non-exhaustive — flag names that match none of these families and aren't explained elsewhere in the file):
+- **Background/fill roles**: `surface` (bg for high-prominence elements — card, banner) vs. `fill` (bg for small elements — button, badge) vs. `background` (page-level) — these are distinct roles, not interchangeable.
+- **Hierarchy**: primary/principal, secondary/accented/supporting/dimmed, tertiary, brand/customer, decorative/utils.
+- **State**: neutral, info, warning/alert/caution, success/valid/positive, error/invalid/danger/destructive.
+- **Size scale**: T-shirt (`2xs…2xl`) or numeric (`50…950`) or descriptive (`xsmall…xlarge`) — pick one family per collection, don't mix within it.
+- **Border type**: solid, dashed, dotted, double, groove, inline/outline.
+- **Position/alignment**: start/end (not left/right, for RTL-safety) — flag literal `left`/`right` tokens in a file that otherwise uses logical properties.
+- **Motion duration/easing**: short/medium/long (+ numbered variants), linear/ease-in/ease-out/ease-in-out, entrance/standard/exit.

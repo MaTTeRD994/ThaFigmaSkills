@@ -27,7 +27,7 @@ Skills that review and report — no auto-fix without confirmation.
 |---|---|---|---|
 | [Accessibility Annotator](accessibility-annotator/) | — | `accessibility` `a11y` `figma-skill` `reading-order` `landmarks` `alt-text` `developer-handoff` `design-system` | [Listing](https://www.figma.com/community/skill/76650) |
 | [Color & Typography Scale Expert](color-typography-scale-expert/) | — | `color` `typography` `type-scale` `contrast` `accessibility` `figma-skill` `design-tokens` `design-system` | [Listing](https://www.figma.com/community/skill/76649) |
-| [Design System Review](design-system-review/) | Design systems | `design-system` `audit` `tokens` `components` `accessibility` `figma-skill` | [Listing](https://www.figma.com/community/skill/76653) |
+| [Design System Review](design-system-review/) | Design systems | `design-system` `audit` `tokens` `naming-conventions` `components` `accessibility` `figma-skill` | [Listing](https://www.figma.com/community/skill/76653) |
 | [Icon Consistency Checker](icon-consistency-checker/) | Design systems | `icons` `consistency` `components` `audit` `figma-skill` `design-system` | [Listing](https://www.figma.com/community/skill/76657) |
 | [Layer & Naming Hygiene Audit](layer-naming-hygiene-audit/) | Workflows | `naming` `layer-hygiene` `file-organization` `conventions` `figma-skill` `design-system` | [Listing](https://www.figma.com/community/skill/76658) |
 | [i18n / Localization Stress Test](i18n-localization-stress-test/) | Critique | `i18n` `localization` `rtl` `text-expansion` `stress-test` `figma-skill` | [Listing](https://www.figma.com/community/skill/76656) |
