@@ -15,13 +15,16 @@ Trigger when asked to review/QA a frame or selection against the design system a
 6. If a design-system-rules-and-debt skill exists in this file, cross-check findings against it first — do not re-flag something that's documented as known, accepted technical debt.
 7. Check token *category* naming against the Primitives → Semantic → Mode model and the synonym vocabulary below — flag a category or token name that drifts from its established convention (e.g. mixing `surface` and `fill` for the same background role, or an ungrouped `Mode 1`/`Mode 2` that was never renamed to its actual theme name) without a documented reason.
 8. Check *full token names* (not just category names) against the Namespace → Object → Base → Modifier grammar below — flag a name missing a segment the file's own convention otherwise always includes (e.g. no state segment on an interactive-state token, or a mix of "big case" and "habitual case" assembly within the same collection without a documented reason).
-9. Assign each finding a severity: blocker / high / medium / low.
+9. For each component instance, check its **resizing constraints** (horizontal/vertical) actually match how it's meant to behave in context — e.g. a card meant to fill a responsive column left on fixed width, or a fixed-size icon accidentally set to scale.
+10. Check whether layers that define a component's public API (its structural layers, not throwaway internal ones) are **locked** — an unlocked API-surface layer invites accidental edits by designers placing instances. Flag components missing this, don't assume it's required if the file has no locking convention anywhere.
+11. Assign each finding a severity: blocker / high / medium / low.
 
 ## Guardrails — do not bend
 - Audit first. Do not auto-fix anything on the first pass — report findings, then only apply fixes after they're confirmed.
 - Do not flag documented technical debt as a new issue.
 - Do not invent contrast numbers, spacing values, or token names — read them from the file.
 - Don't force a file's existing naming onto the vocabulary below — the reference exists to catch genuinely inconsistent or accidental naming, not to override an intentional, consistently-applied convention that just picks a different synonym.
+- Don't flag missing layer-locking as a blocker on a file that has no locking convention anywhere — note it as a low-severity suggestion instead.
 
 ## Output
 - Inline verdict table: `Area | Verdict (pass/fail) | Note`.
@@ -58,3 +61,10 @@ Source: Nathan Curtis, "Naming Tokens in Design Systems" (Eightshapes), via Mart
 - **Modifier** — variant (primary/secondary/tertiary, success/error/warning), state (default/hover/press-active/disabled/focus/visited), scale (enumerated `1,2,3` / t-shirt `s,m,l` / proportion `2x,half-x` / ordered `50…900` / bounded `min-42,max-90`), mode (on-dark/on-light).
 - **Assembly**: "big case" includes every segment (`$color-action-background-secondary-hover-on-light`); "habitual case" is the shortened everyday form (`$color-accent-hover-on-dark`) — either is valid, but don't silently mix both within one collection.
 - **Worked example**: `$sds-color-feedback-background-error` = system(`sds`) + category(`color`) + concept(`feedback`) + property(`background`) + variant(`error`).
+
+## Reference: Component API & Constraint Review
+Source: Craft's component-review template. Use this for steps 9–10 above and for judging whether a component is documented well enough to hand off.
+
+**Document a component as an API** (before or while reviewing): Requirements (what it must do), Layers (real semantic names, e.g. `Button` > `iconBefore`/`label`/`iconAfter`), Properties (`Property | Type | Value` table — Type is the real Figma property type: Variant, Text, Boolean, Instance swap).
+
+**Full review sequence this reference assumes**: constraints reviewed → component/variant naming reviewed → layer naming reviewed → property naming reviewed → values in alphabetical order → API-surface layers locked → tokens applied (borders/padding/margin/typography/colour/shadow) → tested by creating an instance and varying text/icons/size.
